@@ -33,8 +33,13 @@
 #include <RmlUi/Core/Core.h>
 #include <RmlUi/Core/FileInterface.h>
 #include <RmlUi/Core/Log.h>
+#if defined(__ANDROID__)
+#include <SDL.h>
+#include <SDL_vulkan.h>
+#else
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_vulkan.h>
+#endif
 
 #if !SDL_VIDEO_VULKAN
 	#error "Only the Vulkan SDL backend is supported."
